@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LeoFit">
+<meta name="theme-color" content="#0A0D14">
+<title>LeoFit · 95→78kg</title>
+<style>
+:root{--bg:#0A0D14;--bg2:#111520;--bg3:#181D2C;--bd:#252B40;--bd2:#2E3650;--t:#F0F4FF;--t2:#8892B0;--t3:#4A5270;--g:#00E5A0;--g2:#00B87A;--b:#4D9EFF;--a:#FFB020;--r:#FF5C5C;--p:#9B7FFF;--tl:#00D4C8;--sft:env(safe-area-inset-top,0px);--sfb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--t);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,13,20,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:.5px solid var(--bd);display:flex;padding:8px 0 calc(8px + var(--sfb));z-index:100}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;border:none;background:none;color:var(--t3);font-size:10px;font-weight:600;cursor:pointer;font-family:inherit;transition:color .15s}
+.ni.on{color:var(--g)}.ni svg{width:22px;height:22px}
+.sc{display:none;padding:calc(var(--sft)+12px) 0 calc(82px + var(--sfb))}.sc.on{display:block}
+.h1{font-size:24px;font-weight:800;color:var(--t)}.h1 b{color:var(--g)}
+.h2{font-size:15px;font-weight:700;color:var(--t);margin-bottom:10px}
+.sub{font-size:12px;color:var(--t2)}
+.top{padding:14px 16px 8px;display:flex;align-items:flex-start;justify-content:space-between}
+.badge{font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;background:rgba(0,229,160,.12);color:var(--g);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 12px}
+.kpi{background:var(--bg2);border:.5px solid var(--bd);border-radius:14px;padding:12px 8px;text-align:center}
+.kv{font-size:22px;font-weight:800;line-height:1;margin-bottom:3px}.kl{font-size:10px;color:var(--t2)}
+.days{display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.dp{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 12px;border-radius:14px;border:1.5px solid var(--bd);background:var(--bg2);cursor:pointer;min-width:58px;transition:all .15s}
+.dp.on{border-color:var(--g);background:rgba(0,229,160,.08)}.dp.done{border-color:var(--g2)}.dp.rest{opacity:.5}
+.dp-n{font-size:12px;font-weight:700;color:var(--t)}.dp.on .dp-n{color:var(--g)}
+.dp-t{font-size:9px;color:var(--t3)}.dp-dot{width:5px;height:5px;border-radius:50%;background:var(--bd)}.dp.done .dp-dot,.dp.on .dp-dot{background:var(--g)}
+.mot{margin:0 16px 12px;background:linear-gradient(135deg,rgba(0,229,160,.07),rgba(77,158,255,.04));border:.5px solid rgba(0,229,160,.18);border-radius:14px;padding:13px}
+.mot-q{font-size:14px;font-weight:600;color:var(--t);margin-bottom:3px;line-height:1.4}.mot-s{font-size:11px;color:var(--t2)}
+.card{background:var(--bg2);border:.5px solid var(--bd);border-radius:14px;margin:0 16px 10px;overflow:hidden}
+.ch{padding:12px 14px;border-bottom:.5px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.ct{font-size:14px;font-weight:700;color:var(--t)}.cb{padding:12px 14px}
+.sh{background:var(--bg3);border:.5px solid var(--bd);border-radius:14px;margin:0 16px 8px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.si{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.si-a{background:rgba(255,176,32,.12)}.si-b{background:rgba(77,158,255,.12)}.si-c{background:rgba(255,92,92,.12)}.si-t{background:rgba(0,212,200,.12)}.si-g{background:rgba(46,204,142,.12)}
+.s-info{flex:1}.s-title{font-size:14px;font-weight:700;color:var(--t);margin-bottom:1px}.s-meta{font-size:11px;color:var(--t2)}
+.s-r{text-align:right;flex-shrink:0}.s-time{font-size:12px;font-weight:700;color:var(--a)}.s-kcal{font-size:10px;color:var(--g)}
+.eb{background:var(--bg2);border:.5px solid var(--bd);border-radius:14px;margin:0 16px 8px;overflow:hidden}.eb.done{border-color:var(--g2)}
+.ebh{padding:11px 14px;background:var(--bg3);border-bottom:.5px solid var(--bd);display:flex;align-items:center;gap:8px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.ebi{font-size:18px;flex-shrink:0}.ebn{font-size:13px;font-weight:700;color:var(--t);flex:1;line-height:1.3}
+.ebt{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(255,176,32,.12);color:var(--a);flex-shrink:0}
+.ebc{width:26px;height:26px;border-radius:50%;border:2px solid var(--t3);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;transition:all .2s;font-size:12px}
+.ebc.done{background:var(--g);border-color:var(--g);color:#0A0D14}
+.ebb{padding:10px 14px}
+.er{display:flex;gap:8px;padding:8px 0;border-bottom:.5px solid var(--bd)}.er:last-child{border-bottom:none}
+.en{font-size:11px;font-weight:700;color:var(--t3);width:18px;flex-shrink:0;margin-top:1px}.eb2{flex:1}
+.ename{font-size:13px;font-weight:600;color:var(--t);margin-bottom:2px}.eequip{font-size:11px;color:var(--t3);margin-bottom:3px}
+.etags{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:3px}
+.tag{font-size:10px;padding:1px 6px;border-radius:20px}
+.tg{background:rgba(0,229,160,.1);color:var(--g)}.tb{background:rgba(77,158,255,.12);color:var(--b)}.ta{background:rgba(255,176,32,.1);color:var(--a)}.tr{background:rgba(255,92,92,.1);color:var(--r)}.tt{background:rgba(0,212,200,.1);color:var(--tl)}
+.esets{font-size:12px;font-weight:700;color:var(--b);margin-bottom:2px}.etip{font-size:11px;color:var(--t3);font-style:italic;line-height:1.4}
+.stk{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;align-items:center}
+.sb2{width:36px;height:36px;border-radius:9px;border:1.5px solid var(--t3);background:var(--bg3);color:var(--t2);font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;font-family:inherit}
+.sb2.done{background:var(--g);border-color:var(--g);color:#0A0D14}
+.sb2.tbtn{width:auto;padding:0 10px;font-size:10px;color:var(--a);border-color:rgba(255,176,32,.3);background:transparent}
+/* ── APPLE WATCH PANELS ── */
+.aw-section{margin:0 16px 10px}
+.aw-section-title{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;padding:8px 2px 4px;display:flex;align-items:center;gap:6px}
+.aw-panel{background:var(--bg2);border:.5px solid var(--bd);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.aw-panel-head{padding:10px 14px;border-bottom:.5px solid var(--bd);display:flex;align-items:center;gap:8px}
+.aw-panel-icon{font-size:20px;flex-shrink:0}
+.aw-panel-info{flex:1}
+.aw-panel-name{font-size:13px;font-weight:700;color:var(--t);margin-bottom:1px}
+.aw-panel-type{font-size:10px;color:var(--t3)}
+.aw-panel-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px}
+.awb-cardio{background:rgba(255,92,92,.12);color:var(--r)}
+.awb-fuerza{background:rgba(77,158,255,.12);color:var(--b)}
+.awb-hiit{background:rgba(255,176,32,.12);color:var(--a)}
+.awb-core{background:rgba(0,229,160,.1);color:var(--g)}
+.awb-walk{background:rgba(0,212,200,.12);color:var(--tl)}
+.awb-saved{background:rgba(0,229,160,.15);color:var(--g)}
+.aw-panel-body{padding:12px 14px}
+.aw-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.aw-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.aw-field{display:flex;flex-direction:column;gap:4px}
+.aw-label{font-size:10px;font-weight:600;color:var(--t2)}
+.aw-input{background:var(--bg3);border:1.5px solid var(--bd2);border-radius:8px;padding:9px 10px;color:var(--t);font-family:inherit;font-size:15px;width:100%;-webkit-appearance:none}
+.aw-input:focus{outline:none;border-color:var(--g)}
+.aw-input::placeholder{color:var(--t3);font-size:13px}
+.aw-teo{font-size:11px;color:var(--t3);margin-top:5px}
+.aw-teo span{color:var(--a);font-weight:700}
+.aw-cmp{display:flex;gap:6px;margin-top:8px;align-items:center}
+.aw-cmp-box{flex:1;background:var(--bg3);border-radius:8px;padding:8px;text-align:center}
+.aw-cmp-val{font-size:17px;font-weight:800;line-height:1}
+.aw-cmp-lbl{font-size:10px;color:var(--t2);margin-top:2px}
+.aw-cmp-sep{font-size:16px;color:var(--t3)}
+.aw-delta-positive{font-size:10px;font-weight:700;color:var(--g);margin-top:2px}
+.aw-delta-negative{font-size:10px;font-weight:700;color:var(--a);margin-top:2px}
+.aw-save-btn{width:100%;padding:10px;background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.25);border-radius:9px;color:var(--g);font-size:13px;font-weight:700;cursor:pointer;margin-top:10px;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px}
+.aw-save-btn:active{background:rgba(0,229,160,.2)}
+.aw-saved-msg{font-size:11px;color:var(--g);text-align:center;padding:6px;display:none}
+.aw-saved-msg.on{display:block}
+/* ── PROGRESS ── */
+.pwrap{margin-bottom:11px}
+.plrow{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.plrow span:first-child{color:var(--t2)}.plrow span:last-child{font-weight:700}
+.pbar{height:7px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.pf{height:100%;border-radius:4px;transition:width .6s ease}
+.pfg{background:linear-gradient(90deg,var(--g2),var(--g))}.pfb{background:linear-gradient(90deg,#2E6FD4,var(--b))}.pfa{background:linear-gradient(90deg,#E08B00,var(--a))}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc2{background:var(--bg3);border-radius:10px;padding:12px}
+.sv{font-size:24px;font-weight:800;color:var(--t);line-height:1;margin-bottom:3px}.sl{font-size:11px;color:var(--t2)}
+.sd{font-size:11px;font-weight:700;margin-top:2px}.sd.p{color:var(--g)}.sd.n{color:var(--r)}
+.aw-week-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.awk{background:var(--bg3);border-radius:10px;padding:11px;text-align:center}
+.awkv{font-size:18px;font-weight:800;line-height:1;margin-bottom:2px}.awkl{font-size:10px;color:var(--t2)}
+.hm{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px}
+.hd{aspect-ratio:1;border-radius:5px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:var(--t3)}
+.hd.df{background:var(--g);color:#0A0D14}.hd.dt{border:1.5px solid var(--b);color:var(--b)}.hd.dr{opacity:.25}
+/* ── LOG ── */
+.lf{padding:0 16px}.fg{margin-bottom:13px}.fl{font-size:13px;font-weight:600;color:var(--t2);margin-bottom:7px;display:block}
+.fi{width:100%;background:var(--bg2);border:1.5px solid var(--bd);border-radius:10px;padding:13px 14px;color:var(--t);font-family:inherit;font-size:16px;-webkit-appearance:none}
+.fi:focus{outline:none;border-color:var(--g)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.sbtn{width:100%;padding:15px;background:var(--g);color:#0A0D14;border:none;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:6px;font-family:inherit}
+.expbtn{display:flex;align-items:center;gap:10px;width:calc(100% - 32px);margin:0 16px 12px;padding:13px 14px;background:var(--bg2);border:1.5px solid rgba(0,229,160,.22);border-radius:14px;color:var(--g);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.cmpbtn{width:calc(100% - 32px);margin:4px 16px 10px;padding:15px;background:var(--g);color:#0A0D14;border:none;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.cmpbtn:active{opacity:.85}
+.rest-card{background:var(--bg2);border:.5px solid var(--bd);border-radius:14px;margin:0 16px;padding:20px;text-align:center}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;text-align:left}
+.ri{background:var(--bg3);border-radius:10px;padding:10px;font-size:12px;color:var(--t2);line-height:1.5}.ri strong{color:var(--t)}
+/* ── TIMER ── */
+.tov{position:fixed;inset:0;background:rgba(10,13,20,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:200;padding:20px}
+.tov.on{display:flex}
+.tcls{position:absolute;top:calc(var(--sft)+16px);right:16px;width:36px;height:36px;border-radius:50%;background:var(--bg3);border:.5px solid var(--bd);color:var(--t2);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tex{font-size:14px;font-weight:600;color:var(--t2);margin-bottom:6px;text-align:center}.tlbl{font-size:12px;color:var(--t3);margin-bottom:22px;text-align:center}
+.tring{position:relative;width:200px;height:200px;margin-bottom:24px}
+.tring svg{width:200px;height:200px;transform:rotate(-90deg)}
+.ttrack{fill:none;stroke:var(--bd);stroke-width:9}.tarc{fill:none;stroke:var(--g);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .1s linear}
+.tarc.w{stroke:var(--a)}.tarc.u{stroke:var(--r)}
+.tnum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tsec{font-size:58px;font-weight:800;color:var(--t);line-height:1}.tunit{font-size:13px;color:var(--t3);margin-top:3px}
+.tpre{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;justify-content:center}
+.tpb{padding:7px 14px;border-radius:20px;border:1.5px solid var(--bd);background:var(--bg3);color:var(--t2);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.tpb.on{border-color:var(--g);color:var(--g);background:rgba(0,229,160,.08)}
+.tctrl{display:flex;gap:12px}
+.tcb{padding:14px 24px;border-radius:14px;border:none;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;min-width:110px;text-align:center}
+.tcb-p{background:var(--g);color:#0A0D14}.tcb-s{background:var(--bg3);color:var(--t2);border:1.5px solid var(--bd)}
+.fab{position:fixed;bottom:calc(88px + var(--sfb));right:16px;width:52px;height:52px;border-radius:50%;background:var(--g);color:#0A0D14;border:none;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(0,229,160,.3);z-index:90;font-family:inherit}
+.fab:active{transform:scale(.93)}
+.toast{position:fixed;top:calc(var(--sft)+16px);left:50%;transform:translateX(-50%) translateY(-80px);background:var(--g);color:#0A0D14;padding:9px 18px;border-radius:20px;font-weight:700;font-size:13px;z-index:300;transition:transform .3s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;max-width:90vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@keyframes cf{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(70px) rotate(360deg);opacity:0}}
+.cf{position:fixed;width:7px;height:7px;border-radius:2px;animation:cf .8s ease-out forwards;pointer-events:none;z-index:400}
+@media(min-width:600px){.sc{max-width:520px;margin:0 auto}nav{max-width:520px;left:50%;right:auto;transform:translateX(-50%)}.fab{right:calc(50% - 245px)}}
+</style>
+</head>
+<body>
+
+<div class="sc on" id="s-wo">
+  <div class="top">
+    <div><div class="h1">Hoy: <b id="t-day">Lunes</b></div><div class="sub" id="t-date">—</div></div>
+    <div class="badge" id="t-badge">Doble sesión</div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="kv" style="color:var(--g)" id="k-week">0</div><div class="kl">Sesiones sem.</div></div>
+    <div class="kpi"><div class="kv" style="color:var(--b)" id="k-str">0</div><div class="kl">Racha días</div></div>
+    <div class="kpi"><div class="kv" style="color:var(--a)" id="k-kcal">0</div><div class="kl">Kcal semana</div></div>
+  </div>
+  <div class="days" id="day-row"></div>
+  <div class="mot"><div class="mot-q" id="mot-q">"El dolor de hoy es la fuerza de mañana."</div><div class="mot-s" id="mot-s">Semana 1 · 95→78 kg</div></div>
+  <div id="wo-content"></div>
+  <button class="cmpbtn" id="cmp-btn" onclick="completeDay()">✅ Marcar día completado</button>
+</div>
+
+<div class="sc" id="s-pr">
+  <div class="top"><div><div class="h1">Mi <b>Progreso</b></div><div class="sub">26 semanas · 95→78 kg</div></div></div>
+  <div class="card">
+    <div class="ch"><span class="ct">📊 Resumen general</span></div>
+    <div class="cb">
+      <div class="sg">
+        <div class="sc2"><div class="sv" id="p-peso">95.0</div><div class="sl">Peso (kg)</div><div class="sd n" id="p-pd">−0.0 kg</div></div>
+        <div class="sc2"><div class="sv" id="p-cin">—</div><div class="sl">Cintura (cm)</div><div class="sd p" id="p-cd">—</div></div>
+        <div class="sc2"><div class="sv" id="p-ses">0</div><div class="sl">Sesiones totales</div><div class="sd p" id="p-pct">0% del plan</div></div>
+        <div class="sc2"><div class="sv" id="p-kcal">0k</div><div class="sl">Kcal quemadas</div><div class="sd p">ejercicio total</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><span class="ct">⌚ Apple Watch · Esta semana</span></div>
+    <div class="cb">
+      <div class="aw-week-grid">
+        <div class="awk"><div class="awkv" style="color:var(--r)" id="aw-kr">0</div><div class="awkl">Kcal reales</div></div>
+        <div class="awk"><div class="awkv" style="color:var(--b)" id="aw-fc">—</div><div class="awkl">FC prom.</div></div>
+        <div class="awk"><div class="awkv" style="color:var(--p)" id="aw-ma">0</div><div class="awkl">Min activos</div></div>
+      </div>
+      <div style="margin-top:10px;background:var(--bg3);border-radius:10px;padding:10px 12px">
+        <div style="font-size:12px;font-weight:700;color:var(--t);margin-bottom:3px">Precisión del plan</div>
+        <div class="pwrap" style="margin-bottom:0">
+          <div class="plrow"><span id="aw-acc-lbl">Teórico: 0 kcal vs Real AW: 0 kcal</span><span id="aw-acc-pct" style="color:var(--g)">—</span></div>
+          <div class="pbar"><div class="pf pfg" id="aw-acc-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><span class="ct">⚖️ Evolución de peso</span></div>
+    <div class="cb" style="padding:10px 12px">
+      <canvas id="w-chart" height="160" style="width:100%"></canvas>
+      <div style="margin-top:10px">
+        <div class="pwrap">
+          <div class="plrow"><span>Objetivo 78 kg</span><span id="pp-txt">0%</span></div>
+          <div class="pbar"><div class="pf pfg" id="pp-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><span class="ct">🔥 Mapa de actividad</span></div>
+    <div class="cb" style="padding:8px 10px"><div id="hm-cont"></div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><span class="ct">📈 Progreso por fase</span></div>
+    <div class="cb">
+      <div class="pwrap"><div class="plrow"><span>Fase 1 · Adaptación (sem 1–6)</span><span id="f1t">0/42</span></div><div class="pbar"><div class="pf pfg" id="f1b" style="width:0%"></div></div></div>
+      <div class="pwrap"><div class="plrow"><span>Fase 2 · Construcción (sem 7–16)</span><span id="f2t">0/70</span></div><div class="pbar"><div class="pf pfb" id="f2b" style="width:0%"></div></div></div>
+      <div class="pwrap"><div class="plrow"><span>Fase 3 · Definición (sem 17–26)</span><span id="f3t">0/70</span></div><div class="pbar"><div class="pf pfa" id="f3b" style="width:0%"></div></div></div>
+    </div>
+  </div>
+  <button class="expbtn" onclick="exportHealth()"><span style="font-size:20px">🍎</span><div><div>Exportar para Apple Health</div><div style="font-size:11px;font-weight:400;color:var(--t2)">CSV compatible con iPhone Health</div></div></button>
+</div>
+
+<div class="sc" id="s-lg">
+  <div class="top"><div><div class="h1">Re<b>gistrar</b></div><div class="sub">Métricas diarias</div></div></div>
+  <div class="lf">
+    <div class="fg"><label class="fl">📅 Fecha</label><input type="date" class="fi" id="l-date"></div>
+    <div class="fr">
+      <div class="fg"><label class="fl">⚖️ Peso (kg)</label><input type="number" class="fi" id="l-peso" placeholder="95.0" step="0.1" inputmode="decimal"></div>
+      <div class="fg"><label class="fl">📏 Cintura (cm)</label><input type="number" class="fi" id="l-cin" placeholder="102" step="0.5" inputmode="decimal"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label class="fl">😴 Sueño (h)</label><input type="number" class="fi" id="l-sue" placeholder="7.0" step="0.5" inputmode="decimal"></div>
+      <div class="fg"><label class="fl">⚡ Energía 1–10</label><input type="number" class="fi" id="l-en" placeholder="7" min="1" max="10" inputmode="numeric"></div>
+    </div>
+    <div style="background:rgba(0,229,160,.04);border:.5px solid rgba(0,229,160,.2);border-radius:12px;padding:13px;margin-bottom:13px">
+      <div style="font-size:12px;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">⌚ Resumen total Apple Watch del día</div>
+      <div class="fr">
+        <div class="fg"><label class="fl">🔥 Kcal activas totales</label><input type="number" class="fi" id="l-kc" placeholder="680" inputmode="numeric"></div>
+        <div class="fg"><label class="fl">❤️ FC promedio</label><input type="number" class="fi" id="l-fc" placeholder="128" inputmode="numeric"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label class="fl">❤️‍🔥 FC máxima</label><input type="number" class="fi" id="l-fm" placeholder="155" inputmode="numeric"></div>
+        <div class="fg"><label class="fl">⏱ Min. ejercicio</label><input type="number" class="fi" id="l-me" placeholder="95" inputmode="numeric"></div>
+      </div>
+      <div class="fr3">
+        <div class="fg"><label class="fl">🟢 Min Z2</label><input type="number" class="fi" id="l-z2" placeholder="45" inputmode="numeric"></div>
+        <div class="fg"><label class="fl">🟡 Min Z3</label><input type="number" class="fi" id="l-z3" placeholder="20" inputmode="numeric"></div>
+        <div class="fg"><label class="fl">🔴 Min Z4+</label><input type="number" class="fi" id="l-z4" placeholder="10" inputmode="numeric"></div>
+      </div>
+      <div class="fg"><label class="fl">💧 VO₂ máx AW</label><input type="number" class="fi" id="l-vo2" placeholder="38.5" step="0.1" inputmode="decimal"></div>
+    </div>
+    <div class="fg"><label class="fl">📝 Nota del día</label><input type="text" class="fi" id="l-no" placeholder="Cómo me sentí..."></div>
+    <button class="sbtn" onclick="saveLog()">💾 Guardar registro</button>
+  </div>
+  <div style="padding:16px 16px 0"><div class="h2">Últimos registros</div><div id="rec-logs"></div></div>
+</div>
+
+<div class="tov" id="t-ov">
+  <div class="tcls" onclick="closeTimer()">✕</div>
+  <div class="tex" id="t-ex">Descanso entre series</div>
+  <div class="tlbl">Respira. La siguiente serie te espera.</div>
+  <div class="tring">
+    <svg viewBox="0 0 200 200"><circle class="ttrack" cx="100" cy="100" r="88"/><circle class="tarc" id="t-arc" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="0"/></svg>
+    <div class="tnum"><div class="tsec" id="t-sec">75</div><div class="tunit">seg</div></div>
+  </div>
+  <div class="tpre">
+    <button class="tpb" onclick="tPreset(45)">45s</button>
+    <button class="tpb on" onclick="tPreset(75)">75s</button>
+    <button class="tpb" onclick="tPreset(90)">90s</button>
+    <button class="tpb" onclick="tPreset(120)">2m</button>
+    <button class="tpb" onclick="tPreset(300)">5m</button>
+  </div>
+  <div class="tctrl">
+    <button class="tcb tcb-s" onclick="tReset()">↺</button>
+    <button class="tcb tcb-p" id="t-btn" onclick="tToggle()">▶ Iniciar</button>
+  </div>
+</div>
+<button class="fab" onclick="openTimer()" title="Timer">⏱</button>
+<div class="toast" id="toast"></div>
+
+<nav>
+  <button class="ni on" id="n-wo" onclick="goTo('wo',this)">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>Rutina
+  </button>
+  <button class="ni" id="n-pr" onclick="goTo('pr',this)">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Progreso
+  </button>
+  <button class="ni" id="n-lg" onclick="goTo('lg',this)">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Registrar
+  </button>
+</nav>
+
+<script>
+// ── WORKOUT DATA ──────────────────────────────────────────
+// awActivities: array of independent Watch workout registrations per session
+// Each entry: { id, icon, name, watchType, badge, teoKcal, fields }
+// fields: what the Watch shows for that activity type
+
+const AW_FIELDS = {
+  cardio:  [{k:'kcal',l:'🔥 Kcal activas',p:'370',im:'numeric'},{k:'fc_avg',l:'❤️ FC promedio (lpm)',p:'118',im:'numeric'},{k:'fc_max',l:'❤️‍🔥 FC máxima (lpm)',p:'140',im:'numeric'},{k:'min_ej',l:'⏱ Minutos activos',p:'60',im:'numeric'},{k:'z2',l:'🟢 Min zona 2',p:'45',im:'numeric'}],
+  cardio_z3:[{k:'kcal',l:'🔥 Kcal activas',p:'390',im:'numeric'},{k:'fc_avg',l:'❤️ FC promedio (lpm)',p:'132',im:'numeric'},{k:'fc_max',l:'❤️‍🔥 FC máxima (lpm)',p:'148',im:'numeric'},{k:'min_ej',l:'⏱ Minutos activos',p:'60',im:'numeric'},{k:'z2',l:'🟢 Min zona 2',p:'20',im:'numeric'},{k:'z3',l:'🟡 Min zona 3',p:'30',im:'numeric'}],
+  walk:    [{k:'kcal',l:'🔥 Kcal activas',p:'75',im:'numeric'},{k:'fc_avg',l:'❤️ FC promedio (lpm)',p:'108',im:'numeric'},{k:'min_ej',l:'⏱ Minutos activos',p:'10',im:'numeric'}],
+  walk_incline:[{k:'kcal',l:'🔥 Kcal activas',p:'350',im:'numeric'},{k:'fc_avg',l:'❤️ FC promedio (lpm)',p:'125',im:'numeric'},{k:'fc_max',l:'❤️‍🔥 FC máxima (lpm)',p:'142',im:'numeric'},{k:'min_ej',l:'⏱ Minutos activos',p:'40',im:'numeric'},{k:'z2',l:'🟢 Min zona 2',p:'20',im:'numeric'},{k:'z3',l:'🟡 Min zona 3',p:'15',im:'numeric'}],
+  hiit:    [{k:'kcal',l:'🔥 Kcal activas',p:'180',im:'numeric'},{k:'fc_avg',l:'❤️ FC promedio (lpm)',p:'138',im:'numeric'},{k:'fc_max',l:'❤️‍🔥 FC máxima (lpm)',p:'162',im:'numeric'},{k:'min_ej',l:'⏱ Minutos activos',p:'22',im:'numeric'},{k:'z3',l:'🟡 Min zona 3',p:'8',im:'numeric'},{k:'z4',l:'🔴 Min zona 4+',p:'12',im:'numeric'}],
+  fuerza:  [{k:'kcal',l:'🔥 Kcal activas',p:'150',im:'numeric'},{k:'fc_avg',l:'❤️ FC promedio (lpm)',p:'112',im:'numeric'},{k:'min_ej',l:'⏱ Minutos activos',p:'35',im:'numeric'},{k:'sets',l:'✅ Series completadas',p:'18',im:'numeric'}],
+  core:    [{k:'kcal',l:'🔥 Kcal activas',p:'55',im:'numeric'},{k:'fc_avg',l:'❤️ FC promedio (lpm)',p:'105',im:'numeric'},{k:'min_ej',l:'⏱ Minutos activos',p:'15',im:'numeric'},{k:'sets',l:'✅ Series completadas',p:'12',im:'numeric'}],
+  funcional:[{k:'kcal',l:'🔥 Kcal activas',p:'60',im:'numeric'},{k:'fc_avg',l:'❤️ FC promedio (lpm)',p:'110',im:'numeric'},{k:'min_ej',l:'⏱ Minutos activos',p:'15',im:'numeric'},{k:'sets',l:'✅ Series completadas',p:'12',im:'numeric'}]
+};
+
+// Badge styles per type
+const AW_BADGE = {
+  cardio:'awb-cardio', cardio_z3:'awb-cardio', walk:'awb-walk', walk_incline:'awb-walk',
+  hiit:'awb-hiit', fuerza:'awb-fuerza', core:'awb-core', funcional:'awb-core'
+};
+const AW_BADGE_LABEL = {
+  cardio:'Cardio', cardio_z3:'Cardio Tempo', walk:'Caminata', walk_incline:'Caminata inclinada',
+  hiit:'Entrenamiento HIIT', fuerza:'Fuerza tradicional', core:'Ejercicio funcional', funcional:'Ejercicio funcional'
+};
+
+const W = {
+0:{n:'Domingo',b:'Descanso',k:0,t:'rest',sessions:[]},
+1:{n:'Lunes',b:'Doble sesión',k:680,t:'double',sessions:[
+  {ico:'🚴',tit:'Bicicleta Tangamanga AM',meta:'Zona 2 · Quema grasa en ayuno',time:'7:00–8:00 AM',kcal:370,si:'si-a',
+   aw:[{id:'bici-am',ico:'🚴',name:'Bicicleta exterior · AM',type:'cardio',teoKcal:370}],
+   blocks:[
+    {ico:'🚴',n:'Bicicleta ruta · 60 min zona 2',dur:'60 min',kc:370,ex:[
+      {n:'Min 0–10: Calentamiento suave',eq:'',tags:[['Zona 1','tt']],s:'FC 90–105 lpm',tip:''},
+      {n:'Min 10–50: Zona 2 sostenida ~20 km',eq:'',tags:[['Zona 2','tg'],['Grasa','tg']],s:'FC 110–127 lpm',tip:'En ayuno = oxidación directa de grasa. No aceleres.'},
+      {n:'Min 50–60: Enfriamiento',eq:'',tags:[['Zona 1','tt']],s:'FC baja a 90 lpm',tip:''}
+    ]}
+  ]},
+  {ico:'🏋️',tit:'Rutina A · Espalda + Bíceps',meta:'NordicTrack → XRS 30 → Mancuernas → Core',time:'9:30–10:45 PM',kcal:310,si:'si-b',
+   aw:[
+     {id:'nordic-lun',ico:'🏃',name:'NordicTrack · Calentamiento',type:'walk',teoKcal:75},
+     {id:'fuerza-lun',ico:'🏋️',name:'Fuerza tradicional · Espalda + Bíceps',type:'fuerza',teoKcal:180},
+     {id:'core-lun',ico:'🪑',name:'Ejercicio funcional · Core + Cintura',type:'core',teoKcal:55}
+   ],
+   blocks:[
+    {ico:'🏃',n:'NordicTrack T6.5S · Calentamiento',dur:'10 min',kc:75,ex:[
+      {n:'Min 0–3: 2% · 4.5 km/h',eq:'NordicTrack T6.5S',tags:[['Suave','tt']],s:'',tip:''},
+      {n:'Min 3–8: F1:5% / F2:6% / F3:7% · 5–6 km/h',eq:'NordicTrack T6.5S',tags:[['Inclinado','tt'],['Cadena post.','tg']],s:'FC 100–110 lpm',tip:'Activa cadena posterior para el jalón de polea.'},
+      {n:'Min 8–10: 2% · baja a 105 lpm',eq:'',tags:[],s:'',tip:''}
+    ]},
+    {ico:'🏋️',n:"Gold's XRS 30 · Espalda",dur:'22 min',kc:90,st:true,ex:[
+      {n:'Jalón polea alta agarre ancho',eq:'XRS 30',tags:[['Dorsal','tb'],['Bíceps','tg']],s:'F1:3×12 · F2:4×12 · F3:4×10 · Desc:75s',tip:'Jala al pecho. Omóplatos abajo.'},
+      {n:'Remo polea baja sentado',eq:'XRS 30',tags:[['Romboides','tb'],['Trapecio','tb']],s:'F1:3×12 · F2:4×12 · Desc:75s',tip:'Codos pegados. Toca el abdomen.'},
+      {n:'Jalón agarre supino estrecho',eq:'XRS 30',tags:[['Dorsal','tb'],['Bíceps','tg']],s:'F1:2×12 · F2:3×12 · Desc:60s',tip:'Palmas hacia ti, 25 cm entre manos.'}
+    ]},
+    {ico:'💪',n:'Mancuernas · Bíceps',dur:'13 min',kc:45,st:true,ex:[
+      {n:'Curl bíceps alternado',eq:'Mancuernas 10 lb',tags:[['Bíceps','tg']],s:'F1:3×12 · F2:4×12 · Desc:60s',tip:'Supina la muñeca al subir. Baja 3 seg.'},
+      {n:'Curl martillo',eq:'Mancuernas 10 lb',tags:[['Braquial','tg']],s:'F1:2×15 · F2:3×15 · Desc:60s',tip:'Pulgar arriba todo el movimiento.'}
+    ]},
+    {ico:'🪑',n:'Body Crunch + Ab Coaster · Core',dur:'15 min',kc:55,st:true,ex:[
+      {n:'Body Crunch abdominal',eq:'Body Crunch',tags:[['Core sup.','tr'],['Cintura','tr']],s:'F1:3×20 · F2:4×20 · F3:4×25 · Desc:40s',tip:'Pausa 1 seg en contracción máxima desde sem 3.'},
+      {n:'Ab Coaster',eq:'Ab Coaster',tags:[['Core inf.','tr'],['Oblicuos','tr']],s:'F1:3×20 · F2:3×20 · F3:4×20 · Desc:40s',tip:'Rodillas al pecho. Controla la bajada.'}
+    ]},
+    {ico:'🧘',n:'Stretching · Enfriamiento',dur:'5 min',kc:0,ex:[{n:'Dorsales + Bíceps + Cadena posterior · 5 min',eq:'',tags:[],s:'',tip:''}]}
+  ]}
+]},
+2:{n:'Martes',b:'Doble sesión',k:700,t:'double',sessions:[
+  {ico:'🚴',tit:'Bicicleta Tangamanga AM',meta:'Tempo · Día más intenso',time:'7:00–8:00 AM',kcal:390,si:'si-c',
+   aw:[{id:'bici-mar',ico:'🚴',name:'Bicicleta exterior · Tempo',type:'cardio_z3',teoKcal:390}],
+   blocks:[
+    {ico:'🚴',n:'Bicicleta ruta · Tempo/Zona 3',dur:'60 min',kc:390,ex:[
+      {n:'Min 0–10: Calentamiento',eq:'',tags:[['Zona 1','tt']],s:'FC 95–105 lpm',tip:''},
+      {n:'Min 10–50: Tempo (Fase 2+ únicamente)',eq:'',tags:[['Zona 3','tr'],['Tempo','ta']],s:'FC 128–140 lpm',tip:'Fase 1: mantén zona 2 como lunes. Tempo inicia sem 7.'},
+      {n:'Min 50–60: Enfriamiento',eq:'',tags:[],s:'FC a 100 lpm',tip:''}
+    ]}
+  ]},
+  {ico:'🏋️',tit:'Rutina B · Pecho + Tríceps',meta:'NordicTrack → Innova Fussion → XRS 30 → Core',time:'9:30–10:47 PM',kcal:310,si:'si-b',
+   aw:[
+     {id:'nordic-mar',ico:'🏃',name:'NordicTrack · Calentamiento',type:'walk',teoKcal:75},
+     {id:'fussion-mar',ico:'🚲',name:'Innova Fussion · Pre-activación',type:'walk',teoKcal:55},
+     {id:'fuerza-mar',ico:'🏋️',name:'Fuerza tradicional · Pecho + Tríceps',type:'fuerza',teoKcal:175},
+     {id:'core-mar',ico:'🪑',name:'Ejercicio funcional · Core',type:'core',teoKcal:60}
+   ],
+   blocks:[
+    {ico:'🏃',n:'NordicTrack · Calentamiento',dur:'10 min',kc:75,ex:[{n:'F1:5% · F2:6% · F3:7% · 5–6 km/h · 10 min',eq:'NordicTrack T6.5S',tags:[['Inclinado','tt']],s:'FC 100–115 lpm',tip:'Postura erguida activa pectoral superior.'}]},
+    {ico:'🚲',n:'Innova Fussion · Pre-activa pecho',dur:'10 min',kc:55,ex:[{n:'Ritmo moderado con brazos activos',eq:'Innova Fussion',tags:[['Pecho','tb'],['Tríceps','ta']],s:'10 min continuo',tip:'El empuje de brazos activa pectoral y tríceps.'}]},
+    {ico:'🏋️',n:'XRS 30 · Pecho + Tríceps',dur:'30 min',kc:120,st:true,ex:[
+      {n:'Press pecho polea',eq:'XRS 30',tags:[['Pectoral','tb'],['Tríceps','ta']],s:'F1:3×12 · F2:4×12 · Desc:75s',tip:'No bloquear codo. Siente el pectoral.'},
+      {n:'Aperturas mancuernas (banco XRS)',eq:'Mancuernas 10 lb',tags:[['Pectoral','tb']],s:'F1:3×15 · F2:3×15 · Desc:60s',tip:'Codos siempre ligeramente doblados.'},
+      {n:'Extensión tríceps polea',eq:'XRS 30',tags:[['Tríceps','ta']],s:'F1:3×12 · F2:4×12 · Desc:60s',tip:'Solo se mueve el antebrazo.'},
+      {n:'Fondos en banco',eq:'Banco XRS 30',tags:[['Tríceps','ta']],s:'F1:2×12 · F2:3×15 · Desc:60s',tip:'Baja hasta 90° de codo.'}
+    ]},
+    {ico:'🪑',n:'Body Crunch + Ab Coaster + Plancha',dur:'17 min',kc:60,st:true,ex:[
+      {n:'Body Crunch',eq:'Body Crunch',tags:[['Core sup.','tr']],s:'F1:3×20 · F2:4×20 · F3:4×25',tip:''},
+      {n:'Ab Coaster',eq:'Ab Coaster',tags:[['Core inf.','tr']],s:'F1:3×20 · F2:4×20',tip:''},
+      {n:'Plancha frontal',eq:'Suelo',tags:[['Core','tr']],s:'F1:3×30s · F2:3×45s · F3:3×60s',tip:''}
+    ]},
+    {ico:'🧘',n:'Stretching',dur:'5 min',kc:0,ex:[{n:'Pectoral + Tríceps + Hombros · 5 min',eq:'',tags:[],s:'',tip:''}]}
+  ]}
+]},
+3:{n:'Miércoles',b:'Doble sesión',k:750,t:'double',sessions:[
+  {ico:'🚴',tit:'Bicicleta Tangamanga AM',meta:'Zona 2 · Recuperación activa',time:'7:00–8:00 AM',kcal:360,si:'si-a',
+   aw:[{id:'bici-mie',ico:'🚴',name:'Bicicleta exterior · Zona 2 recuperación',type:'cardio',teoKcal:360}],
+   blocks:[
+    {ico:'🚴',n:'Bicicleta ruta · Zona 2 recuperación',dur:'60 min',kc:360,ex:[{n:'Recorrido completo zona 2',eq:'',tags:[['Zona 2','tg'],['Recuperación','tt']],s:'FC 110–125 lpm',tip:'Recuperación activa después del tempo del martes.'}]}
+  ]},
+  {ico:'⚡',tit:'Rutina C · Hombros + Core + HIIT',meta:'NordicTrack → MERACH HIIT → Hombros → Core',time:'9:30–10:56 PM',kcal:390,si:'si-c',
+   aw:[
+     {id:'nordic-mie',ico:'🏃',name:'NordicTrack · Pre-HIIT',type:'walk',teoKcal:60},
+     {id:'hiit-mie',ico:'🚲',name:'Ciclismo indoor · HIIT MERACH',type:'hiit',teoKcal:180},
+     {id:'nordic2-mie',ico:'🏃',name:'NordicTrack · Enfriamiento post-HIIT',type:'walk',teoKcal:70},
+     {id:'fuerza-mie',ico:'🏋️',name:'Fuerza tradicional · Hombros',type:'fuerza',teoKcal:100},
+     {id:'core-mie',ico:'🪑',name:'Ejercicio funcional · Core + Oblicuos',type:'core',teoKcal:65}
+   ],
+   blocks:[
+    {ico:'🏃',n:'NordicTrack · Pre-HIIT',dur:'8 min',kc:60,ex:[{n:'F1:5% · F2:6% · 5–5.5 km/h · 8 min',eq:'NordicTrack T6.5S',tags:[['Rampa HIIT','tr']],s:'FC 100–115 lpm',tip:'Entrar al MERACH con FC ya en 110 lpm.'}]},
+    {ico:'🚲',n:'MERACH Spinning · HIIT',dur:'20–25 min',kc:180,ex:[
+      {n:'F1 (sem 1-6): 30s fuerte / 90s mod × 8',eq:'MERACH Spinning',tags:[['HIIT','tr'],['EPOC','tg']],s:'16 min + 4 min enfriamiento',tip:'Fuerte = no puedes hablar.'},
+      {n:'F2 (sem 7-16): 30s fuerte / 60s mod × 10',eq:'MERACH',tags:[['HIIT','tr']],s:'15 min + 5 min enfriamiento',tip:''},
+      {n:'F3 (sem 17-26): 20s máximo / 40s activo × 12',eq:'MERACH',tags:[['HIIT avanzado','tr']],s:'12 min + 5 min enfriamiento',tip:''}
+    ]},
+    {ico:'🏃',n:'NordicTrack · Enfriamiento post-HIIT',dur:'10 min opt.',kc:70,ex:[{n:'2% inclinación · 4.5 km/h · 10 min',eq:'NordicTrack T6.5S',tags:[['Lactato','tg']],s:'FC baja de ~155 a 100 lpm',tip:'Muy recomendado. Elimina lactato más rápido.'}]},
+    {ico:'🏋️',n:'Mancuernas + XRS 30 · Hombros',dur:'25 min',kc:100,st:true,ex:[
+      {n:'Press militar de pie',eq:'Mancuernas 10 lb',tags:[['Deltoides ant.','ta']],s:'F1:3×12 · F2:4×12 · Desc:75s',tip:'Core contraído. No arquear la espalda.'},
+      {n:'Elevaciones laterales',eq:'Mancuernas 10 lb',tags:[['Deltoides med.','ta']],s:'F1:3×15 · F2:4×15 · Desc:60s',tip:'Sube exactamente al nivel del hombro.'},
+      {n:'Face pull polea',eq:'XRS 30',tags:[['Deltoides post.','ta']],s:'F1:2×15 · F2:3×15 · Desc:60s',tip:'Polea a nivel de ojos. Codos altos al final.'}
+    ]},
+    {ico:'🪑',n:'Body Crunch + Ab Coaster + Oblicuos',dur:'18 min',kc:65,st:true,ex:[
+      {n:'Body Crunch',eq:'Body Crunch',tags:[['Core sup.','tr']],s:'F1:3×20 · F2:4×20 · F3:4×25',tip:''},
+      {n:'Ab Coaster',eq:'Ab Coaster',tags:[['Core inf.','tr']],s:'F1:3×20 · F2:4×20 · F3:4×25',tip:''},
+      {n:'Oblicuos con mancuerna de pie',eq:'Mancuerna 10 lb',tags:[['Oblicuos','tr'],['Cintura','tr']],s:'F1:2×15/lado · F2:3×20/lado',tip:'Inclinación lateral controlada.'}
+    ]},
+    {ico:'🧘',n:'Stretching',dur:'4 min',kc:0,ex:[{n:'Hombros + Rotación tronco · 4 min',eq:'',tags:[],s:'',tip:''}]}
+  ]}
+]},
+4:{n:'Jueves',b:'Doble sesión',k:680,t:'double',sessions:[
+  {ico:'🚴',tit:'Bicicleta Tangamanga AM',meta:'Zona 2 · Piernas descansadas',time:'7:00–8:00 AM',kcal:370,si:'si-a',
+   aw:[{id:'bici-jue',ico:'🚴',name:'Bicicleta exterior · Zona 2',type:'cardio',teoKcal:370}],
+   blocks:[
+    {ico:'🚴',n:'Bicicleta ruta · Zona 2',dur:'60 min',kc:370,ex:[{n:'Recorrido completo zona 2',eq:'',tags:[['Zona 2','tg']],s:'FC 110–127 lpm',tip:'Mismo protocolo que lunes.'}]}
+  ]},
+  {ico:'🏋️',tit:"Rutina A' · Espalda variante",meta:'NordicTrack → XRS 30 variante → Core',time:'9:30–10:45 PM',kcal:310,si:'si-b',
+   aw:[
+     {id:'nordic-jue',ico:'🏃',name:'NordicTrack · Calentamiento',type:'walk',teoKcal:75},
+     {id:'fuerza-jue',ico:'🏋️',name:'Fuerza tradicional · Espalda variante',type:'fuerza',teoKcal:180},
+     {id:'core-jue',ico:'🪑',name:'Ejercicio funcional · Core',type:'core',teoKcal:55}
+   ],
+   blocks:[
+    {ico:'🏃',n:'NordicTrack · Calentamiento',dur:'10 min',kc:75,ex:[{n:'Mismo protocolo que lunes',eq:'NordicTrack T6.5S',tags:[['Cadena post.','tg']],s:'F1:5% · F2:6% · F3:7%',tip:''}]},
+    {ico:'🏋️',n:'XRS 30 + Mancuernas · Espalda variante',dur:'35 min',kc:150,st:true,ex:[
+      {n:'Jalón agarre neutro paralelo',eq:'XRS 30',tags:[['Dorsal inf.','tb']],s:'F1:3×12 · F2:4×12 · Desc:75s',tip:'Ángulo diferente al lunes.'},
+      {n:'Remo alto hacia barbilla',eq:'XRS 30',tags:[['Trapecio','tb'],['Deltoides post.','ta']],s:'F1:3×12 · F2:4×12 · Desc:75s',tip:'Codos altos y afuera al final.'},
+      {n:'Pullover mancuerna (banco XRS)',eq:'Mancuerna 10 lb',tags:[['Dorsal','tb'],['Serrato','tb']],s:'F1:3×12 · F2:3×12 · Desc:60s',tip:'Brazos extendidos detrás de la cabeza.'},
+      {n:'Curl concentrado sentado',eq:'Mancuerna 10 lb',tags:[['Bíceps','tg']],s:'F1:3×12/lado · F2:4×12/lado · Desc:60s',tip:'Movimiento puro, sin impulso.'}
+    ]},
+    {ico:'🪑',n:'Body Crunch + Ab Coaster',dur:'15 min',kc:55,st:true,ex:[
+      {n:'Body Crunch',eq:'Body Crunch',tags:[['Core sup.','tr']],s:'F1:3×20 · F2:4×20 · F3:4×25',tip:''},
+      {n:'Ab Coaster',eq:'Ab Coaster',tags:[['Core inf.','tr']],s:'F1:3×20 · F2:3×20 · F3:4×20',tip:''}
+    ]},
+    {ico:'🧘',n:'Stretching',dur:'5 min',kc:0,ex:[{n:'Dorsales + Bíceps + Cadena posterior · 5 min',eq:'',tags:[],s:'',tip:''}]}
+  ]}
+]},
+5:{n:'Viernes',b:'Doble sesión',k:800,t:'double',sessions:[
+  {ico:'🚴',tit:'Bicicleta Tangamanga AM',meta:'Zona 2 suave · Último día de bici',time:'7:00–8:00 AM',kcal:360,si:'si-a',
+   aw:[{id:'bici-vie',ico:'🚴',name:'Bicicleta exterior · Zona 2 suave',type:'cardio',teoKcal:360}],
+   blocks:[
+    {ico:'🚴',n:'Bicicleta · Zona 2 conservadora',dur:'60 min',kc:360,ex:[{n:'Recorrido completo zona 2 baja',eq:'',tags:[['Zona 2','tg'],['Conservador','tt']],s:'FC 105–120 lpm',tip:'El gym de hoy es el más intenso. Conserva energía.'}]}
+  ]},
+  {ico:'⚡',tit:'Full Body + HIIT · Cierre de semana',meta:'NordicTrack → Superseries → MERACH HIIT → Core',time:'9:30–11:00 PM',kcal:440,si:'si-c',
+   aw:[
+     {id:'nordic-vie',ico:'🏃',name:'NordicTrack · Calentamiento',type:'walk',teoKcal:75},
+     {id:'fuerza-vie',ico:'🏋️',name:'Fuerza tradicional · Full Body Superseries',type:'fuerza',teoKcal:140},
+     {id:'hiit-vie',ico:'🚲',name:'Ciclismo indoor · HIIT post-fuerza',type:'hiit',teoKcal:130},
+     {id:'core-vie',ico:'🪑',name:'Ejercicio funcional · Core finisher',type:'core',teoKcal:60}
+   ],
+   blocks:[
+    {ico:'🏃',n:'NordicTrack · Calentamiento progresivo',dur:'10 min',kc:75,ex:[
+      {n:'Min 0–3: 2% · 4.5 km/h',eq:'NordicTrack T6.5S',tags:[],s:'',tip:''},
+      {n:'Min 3–8: 6–7% · 5.5–6.0 km/h',eq:'NordicTrack T6.5S',tags:[['Full body','tb']],s:'Activa todo el cuerpo',tip:''},
+      {n:'Min 8–10: 2% · FC a 110 lpm',eq:'',tags:[],s:'',tip:''}
+    ]},
+    {ico:'🏋️',n:'XRS 30 + Mancuernas · Superseries',dur:'35 min',kc:140,st:true,ex:[
+      {n:'SS1: Jalón → Curl bíceps (sin pausa)',eq:'XRS 30 → Mancuernas',tags:[['Superserie','ta'],['Espalda','tb'],['Bíceps','tg']],s:'F1:3×(10+10) · F2:4×(10+10) · Desc:90s',tip:'Sin descanso entre ejercicios.'},
+      {n:'SS2: Press pecho → Ext. tríceps (sin pausa)',eq:'XRS 30 → XRS 30',tags:[['Superserie','ta'],['Pecho','tb']],s:'F1:3×(10+10) · F2:4×(10+10) · Desc:90s',tip:'Músculos antagonistas.'},
+      {n:'SS3: Press militar → Elevaciones (sin pausa)',eq:'Mancuernas → Mancuernas',tags:[['Superserie','ta'],['Hombros','ta']],s:'F1:3×(10+12) · Desc:75s',tip:''}
+    ]},
+    {ico:'🚲',n:'MERACH · HIIT post-fuerza',dur:'20 min',kc:130,ex:[{n:'HIIT después de superseries',eq:'MERACH Spinning',tags:[['HIIT','tr'],['Máx grasa','tg']],s:'F1:30/90×8 · F2:30/60×10 · F3:20/40×12',tip:'Glucógeno agotado → grasa directa.'}]},
+    {ico:'🪑',n:'Body Crunch + Ab Coaster + Plancha',dur:'15 min',kc:60,st:true,ex:[
+      {n:'Body Crunch',eq:'Body Crunch',tags:[['Core sup.','tr']],s:'F1:3×20 · F2:4×20 · F3:4×25',tip:''},
+      {n:'Ab Coaster',eq:'Ab Coaster',tags:[['Core inf.','tr']],s:'F1:3×20 · F2:3×20 · F3:4×20',tip:''},
+      {n:'Plancha frontal',eq:'Suelo',tags:[['Core','tr']],s:'F1:3×30s · F2:3×45s · F3:3×60s',tip:''}
+    ]},
+    {ico:'🧘',n:'Stretching · Cierre de semana',dur:'5 min',kc:0,ex:[{n:'5 días activos. Estira todo bien.',eq:'',tags:[],s:'5 min mínimo',tip:''}]}
+  ]}
+]},
+6:{n:'Sábado',b:'Gym + NordicTrack',k:800,t:'gym',sessions:[
+  {ico:'🌟',tit:'NordicTrack · Cardio principal AM',meta:'Sin bici · Inclinación alta · Sin impacto articular',time:'8:00–8:50 AM',kcal:350,si:'si-t',
+   aw:[{id:'nordic-sab-am',ico:'🏃',name:'NordicTrack · Caminata inclinada AM',type:'walk_incline',teoKcal:350}],
+   blocks:[
+    {ico:'🏃',n:'NordicTrack T6.5S · Protocolo inclinación',dur:'F1:25m · F2:37m · F3:45m',kc:350,ex:[
+      {n:'FASE 1 (sem 1-6): 6% constante · 5.0 km/h',eq:'NordicTrack T6.5S',tags:[['F1','tg'],['Inclinado','tt']],s:'Min 5–20: 6% · FC 115–125 lpm',tip:'~200 kcal sin impacto articular.'},
+      {n:'FASE 2 (sem 7-16): HIIT inclinación',eq:'NordicTrack T6.5S',tags:[['F2','tb'],['HIIT inclinación','tr']],s:'2min/4% ↔ 2min/10% × 8 · 5.5 km/h',tip:'FC: 4%→110 · 10%→135 lpm.'},
+      {n:'FASE 3 (sem 17-26): HIIT avanzado',eq:'NordicTrack T6.5S',tags:[['F3','ta'],['Máxima int.','tr']],s:'2min/4% ↔ 2min/12% × 10 · 6.0 km/h',tip:'FC en 12%: hasta 145 lpm.'}
+    ]}
+  ]},
+  {ico:'💥',tit:'Full Body extendido · La más larga',meta:'NordicTrack → MERACH HIIT → XRS 30 → Core extendido',time:'9:30–11:15 PM',kcal:450,si:'si-c',
+   aw:[
+     {id:'nordic-sab-pm',ico:'🏃',name:'NordicTrack · Calentamiento PM',type:'walk',teoKcal:75},
+     {id:'hiit-sab',ico:'🚲',name:'Ciclismo indoor · HIIT MERACH (más largo)',type:'hiit',teoKcal:200},
+     {id:'fuerza-sab',ico:'🏋️',name:'Fuerza tradicional · Full Body completo',type:'fuerza',teoKcal:150},
+     {id:'core-sab',ico:'🪑',name:'Ejercicio funcional · Core extendido',type:'core',teoKcal:70}
+   ],
+   blocks:[
+    {ico:'🏃',n:'NordicTrack · Calentamiento',dur:'10 min',kc:75,ex:[{n:'6% · 5.5 km/h · 10 min',eq:'NordicTrack T6.5S',tags:[['Inclinado','tt']],s:'FC a 115 lpm',tip:'Sin bici en 5 días. Más calentamiento necesario.'}]},
+    {ico:'🚲',n:'MERACH · HIIT más largo',dur:'25 min',kc:200,ex:[
+      {n:'F1: 30/90×10 = 20 min + 5 enf.',eq:'MERACH Spinning',tags:[['HIIT largo','tr']],s:'25 min total',tip:''},
+      {n:'F2: 30/60×12 + 3 min enf.',eq:'',tags:[['F2','tb']],s:'',tip:''},
+      {n:'F3: 20/40×15 + 5 min enf.',eq:'',tags:[['F3','ta']],s:'',tip:''}
+    ]},
+    {ico:'🏋️',n:'XRS 30 + Mancuernas · Full fuerza',dur:'40 min',kc:150,st:true,ex:[
+      {n:'Jalón polea alta',eq:'XRS 30',tags:[['Espalda','tb']],s:'4×12 · 75s',tip:'Cuerpo descansado = más peso. Si terminas fácil → sube 0.5 kg próxima semana.'},
+      {n:'Press pecho polea',eq:'XRS 30',tags:[['Pecho','tb']],s:'4×12 · 75s',tip:''},
+      {n:'Press militar mancuernas',eq:'Mancuernas 10 lb',tags:[['Hombros','ta']],s:'3×12 · 60s',tip:''},
+      {n:'Curl bíceps alternado',eq:'Mancuernas 10 lb',tags:[['Bíceps','tg']],s:'3×12 · 60s',tip:''},
+      {n:'Extensión tríceps polea',eq:'XRS 30',tags:[['Tríceps','ta']],s:'3×12 · 60s',tip:''}
+    ]},
+    {ico:'🪑',n:'Core extendido · La más larga',dur:'20 min',kc:70,st:true,ex:[
+      {n:'Body Crunch',eq:'Body Crunch',tags:[['Core sup.','tr']],s:'F1:4×20 · F2:4×25 · F3:5×25',tip:''},
+      {n:'Ab Coaster',eq:'Ab Coaster',tags:[['Core inf.','tr']],s:'F1:4×20 · F2:4×25 · F3:5×20',tip:''},
+      {n:'Plancha frontal',eq:'Suelo',tags:[['Core','tr']],s:'F1:3×30s · F2:3×45s · F3:3×60s',tip:''},
+      {n:'Oblicuos mancuerna',eq:'Mancuerna 10 lb',tags:[['Oblicuos','tr']],s:'2×20/lado',tip:''}
+    ]},
+    {ico:'🧘',n:'Stretching profundo · Cierre semanal',dur:'8 min',kc:0,ex:[{n:'Todo el cuerpo · 6 días activos · 8 min mínimo',eq:'',tags:[],s:'',tip:''}]}
+  ]}
+]}
+};
+
+const QUOTES=[
+  {q:'"El dolor de hoy es la fuerza de mañana."',s:'Semana 1 · El hábito se forja ahora.'},
+  {q:'"Cada km en Tangamanga es grasa quemada."',s:'Zona 2 · La ciencia trabaja para ti.'},
+  {q:'"Espalda ancha = cintura estrecha visualmente."',s:'Rutina A · Jalón de polea al máximo.'},
+  {q:'"El NordicTrack al 10% vale lo mismo que correr."',s:'Sin impacto · Máximo resultado.'},
+  {q:'"6 meses. 26 semanas. Empieza hoy."',s:'De 95 kg a 78 kg tonificados.'},
+  {q:'"Body Crunch + Ab Coaster = tu arma secreta."',s:'15 min diarios que cambian la cintura.'},
+  {q:'"HIIT MERACH: 20 min que queman 18 horas."',s:'Efecto EPOC · La ciencia trabaja para ti.'},
+  {q:'"Sábado sin bici = sábado con más fuerza."',s:'NordicTrack AM + Gym largo = 800 kcal.'}
+];
+
+// ── STORAGE ──
+const S={
+  g(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},
+  s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+  completed(){return this.g('lf_c')||[]},
+  setCompleted(a){this.s('lf_c',a)},
+  logs(){return this.g('lf_l')||[]},
+  addLog(e){let l=this.logs();const i=l.findIndex(x=>x.date===e.date);if(i>=0)l[i]=e;else l.unshift(e);l.sort((a,b)=>b.date.localeCompare(a.date));this.s('lf_l',l)},
+  sets(){return this.g('lf_s')||{}},
+  saveSets(o){this.s('lf_s',o)},
+  blocks(){return this.g('lf_b')||{}},
+  saveBlocks(o){this.s('lf_b',o)},
+  aw(){return this.g('lf_aw')||{}},
+  saveAW(o){this.s('lf_aw',o)},
+  getAW(date,id){const d=this.aw();return d[date+'__'+id]||{}},
+  setAW(date,id,val){const d=this.aw();d[date+'__'+id]=val;this.saveAW(d);}
+};
+
+// ── TIMER ──
+let tTot=75,tRem=75,tRun=false,tInt=null;
+const C=553;
+function openTimer(name,sec){
+  if(name)document.getElementById('t-ex').textContent=name;
+  if(sec){tTot=sec;tRem=sec;}
+  document.getElementById('t-sec').textContent=tRem;
+  document.getElementById('t-ov').classList.add('on');
+  tArc();document.getElementById('t-btn').textContent=tRun?'⏸ Pausa':'▶ Iniciar';
+}
+function closeTimer(){document.getElementById('t-ov').classList.remove('on')}
+function tPreset(s){
+  clearInterval(tInt);tRun=false;tTot=s;tRem=s;
+  document.getElementById('t-sec').textContent=s;
+  document.getElementById('t-btn').textContent='▶ Iniciar';
+  document.querySelectorAll('.tpb').forEach(b=>b.classList.toggle('on',b.textContent===s+'s'||(b.textContent==='2m'&&s===120)||(b.textContent==='5m'&&s===300)));
+  tArc();
+}
+function tToggle(){
+  if(tRun){clearInterval(tInt);tRun=false;document.getElementById('t-btn').textContent='▶ Iniciar';}
+  else{
+    tRun=true;document.getElementById('t-btn').textContent='⏸ Pausa';
+    tInt=setInterval(()=>{tRem--;document.getElementById('t-sec').textContent=tRem;tArc();
+      if(tRem<=0){clearInterval(tInt);tRun=false;document.getElementById('t-btn').textContent='▶ Iniciar';tBeep();toast('⚡ ¡Tiempo! Siguiente serie');}
+    },1000);
+  }
+}
+function tReset(){clearInterval(tInt);tRun=false;tRem=tTot;document.getElementById('t-sec').textContent=tRem;document.getElementById('t-btn').textContent='▶ Iniciar';tArc();}
+function tArc(){const arc=document.getElementById('t-arc');arc.style.strokeDashoffset=C*(1-tRem/tTot);arc.className='tarc'+(tRem<=10?' u':tRem<=20?' w':'');}
+function tBeep(){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();[0,.15,.3].forEach((t,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=i===2?880:660;g.gain.setValueAtTime(.3,ctx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.2);o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.25);});}catch{}}
+
+// ── TOAST / CONFETTI ──
+let tT;
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2500);}
+function confetti(){const cs=['#00E5A0','#4D9EFF','#FFB020','#FF5C5C','#9B7FFF'];for(let i=0;i<16;i++){const p=document.createElement('div');p.className='cf';p.style.cssText='left:'+(20+Math.random()*60)+'vw;top:'+(25+Math.random()*25)+'vh;background:'+cs[~~(Math.random()*5)]+';animation-delay:'+(Math.random()*.4)+'s;';document.body.appendChild(p);setTimeout(()=>p.remove(),1200);}}
+
+// ── NAV ──
+function goTo(name,btn){
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-'+name).classList.add('on');btn.classList.add('on');
+  if(name==='pr')renderProg();
+  if(name==='lg')renderLogs();
+}
+
+// ── DAY UTILS ──
+const NOW=new Date();
+const DOW=NOW.getDay();
+let SEL=DOW;
+function dayKey(dow){const d=new Date();d.setDate(d.getDate()+(dow-d.getDay()));return d.toISOString().split('T')[0];}
+
+// ── DAY PILLS ──
+function renderPills(){
+  const c=document.getElementById('day-row');
+  const ns=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],ts=['rest','2x','2x','2x','2x','2x','gym'];
+  const done=S.completed();c.innerHTML='';
+  for(let i=0;i<7;i++){
+    const d=document.createElement('div');
+    d.className='dp'+(SEL===i?' on':'')+(done.includes(dayKey(i))?' done':'')+(i===0?' rest':'');
+    d.innerHTML='<div class="dp-n">'+ns[i]+'</div><div class="dp-t">'+ts[i]+'</div><div class="dp-dot"></div>'+(i===DOW?'<div style="font-size:9px;color:var(--b);font-weight:700;">HOY</div>':'');
+    d.onclick=(()=>{const x=i;return()=>{SEL=x;renderPills();renderWo(x);updateTop(x);}})();
+    c.appendChild(d);
+  }
+}
+
+// ── TOP / KPIs ──
+function updateTop(dow){
+  const w=W[dow];
+  document.getElementById('t-day').textContent=w.n;
+  document.getElementById('t-date').textContent=NOW.toLocaleDateString('es-MX',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('t-badge').textContent=w.b;
+  const q=QUOTES[dow%QUOTES.length];
+  document.getElementById('mot-q').textContent=q.q;
+  document.getElementById('mot-s').textContent=q.s;
+  updateKPIs();
+}
+function updateKPIs(){
+  const done=S.completed();let wk=0,str=0,kc=0;
+  for(let i=0;i<7;i++){if(done.includes(dayKey(i))){wk++;kc+=W[i].k;}}
+  const td=new Date();
+  for(let i=0;i<=60;i++){const d=new Date(td);d.setDate(d.getDate()-i);if(done.includes(d.toISOString().split('T')[0]))str++;else break;}
+  document.getElementById('k-week').textContent=wk;
+  document.getElementById('k-str').textContent=str;
+  document.getElementById('k-kcal').textContent=kc;
+}
+
+// ── RENDER AW PANELS ──
+function renderAWPanels(dk, sessions){
+  let h = '';
+  sessions.forEach((ses, si) => {
+    if(!ses.aw || ses.aw.length === 0) return;
+    h += '<div class="aw-section">';
+    h += '<div class="aw-section-title">⌚ Apple Watch · ' + ses.tit + '</div>';
+    ses.aw.forEach(act => {
+      const saved = S.getAW(dk, act.id);
+      const hasSaved = Object.keys(saved).length > 0;
+      const fields = AW_FIELDS[act.type] || AW_FIELDS.cardio;
+      const badgeClass = AW_BADGE[act.type] || 'awb-cardio';
+      const badgeLabel = AW_BADGE_LABEL[act.type] || 'Actividad';
+      const savedBadge = hasSaved ? '<span class="aw-panel-badge awb-saved">✓ guardado</span>' : ('<span class="aw-panel-badge ' + badgeClass + '">' + badgeLabel + '</span>');
+
+      h += '<div class="aw-panel">';
+      h += '<div class="aw-panel-head">';
+      h += '<div class="aw-panel-icon">' + act.ico + '</div>';
+      h += '<div class="aw-panel-info"><div class="aw-panel-name">' + act.name + '</div><div class="aw-panel-type">Apple Watch · ' + badgeLabel + '</div></div>';
+      h += savedBadge;
+      h += '</div>';
+      h += '<div class="aw-panel-body">';
+
+      // Fields grid
+      const mid = Math.ceil(fields.length / 2);
+      h += '<div class="aw-grid">';
+      fields.forEach((f, fi) => {
+        if(fi === mid && fields.length > 2) h += '</div><div class="aw-grid">';
+        h += '<div class="aw-field">';
+        h += '<div class="aw-label">' + f.l + '</div>';
+        h += '<input class="aw-input" type="number" inputmode="' + f.im + '" placeholder="' + f.p + '" id="awf_' + act.id + '_' + f.k + '" value="' + (saved[f.k] || '') + '">';
+        h += '</div>';
+      });
+      h += '</div>';
+
+      // Theoretical reference
+      h += '<div class="aw-teo">Teórico plan: <span>~' + act.teoKcal + ' kcal</span></div>';
+
+      // Comparison if kcal already saved
+      if(saved.kcal){
+        const real = parseInt(saved.kcal);
+        const teo = act.teoKcal;
+        const diff = real - teo;
+        const pct = Math.round(real / teo * 100);
+        const diffColor = diff >= 0 ? 'var(--g)' : 'var(--a)';
+        const diffTxt = (diff >= 0 ? '+' : '') + diff + ' kcal';
+        h += '<div class="aw-cmp">';
+        h += '<div class="aw-cmp-box"><div class="aw-cmp-val" style="color:var(--t2)">' + teo + '</div><div class="aw-cmp-lbl">Teórico</div></div>';
+        h += '<div class="aw-cmp-sep">→</div>';
+        h += '<div class="aw-cmp-box"><div class="aw-cmp-val" style="color:var(--r)">' + real + '</div><div class="aw-cmp-lbl">Real AW</div></div>';
+        h += '<div class="aw-cmp-sep">·</div>';
+        h += '<div class="aw-cmp-box"><div class="aw-cmp-val" style="color:' + diffColor + '">' + pct + '%</div><div class="aw-cmp-lbl">Precisión</div>';
+        h += '<div class="' + (diff >= 0 ? 'aw-delta-positive' : 'aw-delta-negative') + '">' + diffTxt + '</div></div>';
+        h += '</div>';
+      }
+
+      h += '<button class="aw-save-btn" onclick="saveAW(\'' + dk + '\',\'' + act.id + '\')">💾 Guardar</button>';
+      h += '<div class="aw-saved-msg" id="awsaved_' + act.id + '">✅ Guardado</div>';
+      h += '</div></div>';
+    });
+    h += '</div>';
+  });
+  return h;
+}
+
+function saveAW(dk, actId){
+  // Find which session/activity this belongs to
+  const wo = W[SEL];
+  if(!wo.sessions) return;
+  let found = null;
+  wo.sessions.forEach(ses => {
+    if(ses.aw) ses.aw.forEach(act => { if(act.id === actId) found = act; });
+  });
+  if(!found) return;
+  const fields = AW_FIELDS[found.type] || AW_FIELDS.cardio;
+  const obj = {};
+  fields.forEach(f => {
+    const el = document.getElementById('awf_' + actId + '_' + f.k);
+    if(el && el.value) obj[f.k] = el.value;
+  });
+  S.setAW(dk, actId, obj);
+  const msg = document.getElementById('awsaved_' + actId);
+  if(msg){msg.classList.add('on'); setTimeout(()=>msg.classList.remove('on'), 2000);}
+  // Refresh comparison
+  const panel = document.getElementById('awpanel_' + actId);
+  renderWo(SEL);
+  toast('⌚ ' + found.name.split('·')[0] + 'guardado');
+  confetti();
+}
+
+// ── RENDER WORKOUT ──
+function renderWo(dow){
+  const wo=W[dow],c=document.getElementById('wo-content');
+  document.getElementById('cmp-btn').textContent=dow===0?'✅ Marcar descanso':'✅ Marcar día completado';
+  if(dow===0){
+    c.innerHTML='<div class="rest-card"><div style="font-size:36px;margin-bottom:10px">😴</div><div style="font-size:16px;font-weight:700;color:var(--t);margin-bottom:8px">Descanso total — parte del plan</div><div style="font-size:13px;color:var(--t2);line-height:1.6">Con 6 días de doble sesión, el sistema nervioso y los músculos necesitan este día para reparar, reponer y resetear.</div><div class="rg"><div class="ri"><strong>✅ Sí</strong><br>Hidratarse · Stretching suave · Preparar semana siguiente</div><div class="ri"><strong>❌ No</strong><br>Ningún equipo · No compensar · El descanso ES entrenamiento</div></div></div>';
+    return;
+  }
+  const bd=S.blocks(),sd=S.sets(),dk=dayKey(dow);
+  let h='';
+  wo.sessions.forEach((ses,si)=>{
+    h+='<div class="sh"><div class="si '+ses.si+'">'+ses.ico+'</div><div class="s-info"><div class="s-title">'+ses.tit+'</div><div class="s-meta">'+ses.meta+'</div></div><div class="s-r"><div class="s-time">'+ses.time+'</div><div class="s-kcal">Teórico: ~'+ses.kcal+' kcal</div></div></div>';
+    ses.blocks.forEach((bl,bi)=>{
+      const bk=dk+'_'+si+'_'+bi,isDone=bd[bk];
+      h+='<div class="eb'+(isDone?' done':'')+'" id="bl_'+si+'_'+bi+'">';
+      h+='<div class="ebh" onclick="toggleBlock('+si+','+bi+',\''+dk+'\')">';
+      h+='<span class="ebi">'+bl.ico+'</span><span class="ebn">'+bl.n+'</span>';
+      if(bl.dur) h+='<span class="ebt">'+bl.dur+'</span>';
+      if(bl.kc) h+='<span style="font-size:10px;color:var(--g);margin-right:4px">~'+bl.kc+'</span>';
+      h+='<div class="ebc'+(isDone?' done':'')+'" onclick="event.stopPropagation();toggleBlock('+si+','+bi+',\''+dk+'\')">'+(isDone?'✓':'')+'</div>';
+      h+='</div><div class="ebb">';
+      bl.ex.forEach((ex,ei)=>{
+        h+='<div class="er"><div class="en">'+(ei+1)+'</div><div class="eb2">';
+        h+='<div class="ename">'+ex.n+'</div>';
+        if(ex.eq) h+='<div class="eequip">'+ex.eq+'</div>';
+        h+='<div class="etags">'+ex.tags.map(([t,cl])=>'<span class="tag '+cl+'">'+t+'</span>').join('')+'</div>';
+        if(ex.s) h+='<div class="esets">'+ex.s+'</div>';
+        if(ex.tip) h+='<div class="etip">'+ex.tip+'</div>';
+        if(bl.st && ex.s){
+          const m=ex.s.match(/([0-9]+)×([0-9]+)/);
+          if(m){
+            const ns2=parseInt(m[1]),sk=dk+'_'+si+'_'+bi+'_'+ei,ds=sd[sk]||0;
+            h+='<div class="stk">';
+            for(let s=1;s<=ns2;s++) h+='<button class="sb2'+(s<=ds?' done':'')+'" onclick="toggleSet(\''+sk+'\','+s+','+ns2+')" data-sk="'+sk+'" data-s="'+s+'">'+(s<=ds?'✓':s)+'</button>';
+            h+='<button class="sb2 tbtn" onclick="openTimer(\''+ex.n.slice(0,18)+'\',75)">⏱</button></div>';
+          }
+        }
+        h+='</div></div>';
+      });
+      h+='</div></div>';
+    });
+  });
+  // AW panels AFTER all blocks
+  h += renderAWPanels(dk, wo.sessions);
+  c.innerHTML=h;
+}
+
+function toggleBlock(si,bi,dk){
+  const bd=S.blocks(),k=dk+'_'+si+'_'+bi;bd[k]=!bd[k];S.saveBlocks(bd);
+  const el=document.getElementById('bl_'+si+'_'+bi);
+  if(el){el.classList.toggle('done',bd[k]);const ch=el.querySelector('.ebc');if(ch){ch.classList.toggle('done',bd[k]);ch.textContent=bd[k]?'✓':'';}}
+  if(bd[k]){toast('✅ Bloque completado!');confetti();}
+}
+function toggleSet(sk,sn,tot){
+  const sd=S.sets();sd[sk]=(sn<=(sd[sk]||0))?sn-1:sn;S.saveSets(sd);
+  document.querySelectorAll('[data-sk="'+sk+'"]').forEach(b=>{const s=parseInt(b.getAttribute('data-s'));b.classList.toggle('done',s<=sd[sk]);b.textContent=s<=sd[sk]?'✓':s;});
+  if(sn===tot){toast('🔥 Serie completa! Descansa');openTimer('',75);}
+}
+function completeDay(){
+  const k=dayKey(SEL),c=S.completed();
+  if(!c.includes(k)){c.push(k);S.setCompleted(c);toast('🎉 ¡Día completado! +'+W[SEL].k+' kcal');confetti();renderPills();updateKPIs();}
+  else toast('Ya registrado hoy 💪');
+}
+
+// ── PROGRESS ──
+function renderProg(){
+  const logs=S.logs(),done=S.completed();
+  const lat=logs[0];
+  if(lat){
+    const p=parseFloat(lat.peso||95);
+    document.getElementById('p-peso').textContent=p.toFixed(1);
+    const d=(p-95).toFixed(1);
+    document.getElementById('p-pd').textContent=(d>0?'+':'')+d+' kg';
+    document.getElementById('p-pd').className='sd '+(d<0?'p':'n');
+    if(lat.cintura) document.getElementById('p-cin').textContent=lat.cintura;
+    const pct=Math.max(0,Math.min(100,((95-p)/17)*100));
+    document.getElementById('pp-bar').style.width=pct+'%';
+    document.getElementById('pp-txt').textContent=pct.toFixed(0)+'%';
+  }
+  document.getElementById('p-ses').textContent=done.length;
+  document.getElementById('p-pct').textContent=(done.length/156*100).toFixed(0)+'% del plan';
+  const tk=done.reduce((a,k)=>{const d=new Date(k);return a+(W[d.getDay()]?.k||0);},0);
+  document.getElementById('p-kcal').textContent=(tk/1000).toFixed(1)+'k';
+  const f1=Math.min(done.length,42),f2=Math.max(0,Math.min(done.length-42,70)),f3=Math.max(0,Math.min(done.length-112,70));
+  document.getElementById('f1b').style.width=(f1/42*100)+'%';document.getElementById('f1t').textContent=f1+'/42';
+  document.getElementById('f2b').style.width=(f2/70*100)+'%';document.getElementById('f2t').textContent=f2+'/70';
+  document.getElementById('f3b').style.width=(f3/70*100)+'%';document.getElementById('f3t').textContent=f3+'/70';
+  renderAWWeekStats();
+  drawChart(logs);
+  renderHeatmap(done);
+}
+
+function renderAWWeekStats(){
+  const awData=S.aw(),td=new Date();
+  let totalReal=0,totalTeo=0,fcVals=[],minAct=0;
+  for(let i=0;i<7;i++){
+    const d=new Date(td);d.setDate(d.getDate()-d.getDay()+i);
+    const dk=d.toISOString().split('T')[0];
+    const wo=W[i];if(!wo.sessions)continue;
+    wo.sessions.forEach(ses=>{
+      if(!ses.aw)return;
+      ses.aw.forEach(act=>{
+        const saved=awData[dk+'__'+act.id]||{};
+        if(saved.kcal){totalReal+=parseInt(saved.kcal);totalTeo+=act.teoKcal;}
+        if(saved.fc_avg)fcVals.push(parseInt(saved.fc_avg));
+        if(saved.min_ej)minAct+=parseInt(saved.min_ej);
+      });
+    });
+  }
+  document.getElementById('aw-kr').textContent=totalReal||'0';
+  document.getElementById('aw-fc').textContent=fcVals.length?Math.round(fcVals.reduce((a,b)=>a+b,0)/fcVals.length)+'lpm':'—';
+  document.getElementById('aw-ma').textContent=minAct||'0';
+  if(totalTeo>0){
+    const pct=Math.min(150,Math.round(totalReal/totalTeo*100));
+    document.getElementById('aw-acc-bar').style.width=Math.min(100,pct)+'%';
+    document.getElementById('aw-acc-pct').textContent=pct+'%';
+    document.getElementById('aw-acc-lbl').textContent='Teórico: '+totalTeo+' kcal · Real AW: '+totalReal+' kcal';
+  }
+}
+
+function drawChart(logs){
+  const cv=document.getElementById('w-chart');if(!cv)return;
+  const W2=cv.offsetWidth||300;cv.width=W2*2;cv.height=320;cv.style.height='160px';
+  const ctx=cv.getContext('2d');ctx.scale(2,2);
+  const w=W2,h=160,pd={t:18,r:16,b:28,l:42};
+  ctx.clearRect(0,0,w,h);
+  let pts=[{date:NOW.toISOString().split('T')[0],peso:95}];
+  logs.slice().reverse().forEach(l=>{if(l.peso)pts.push({date:l.date,peso:parseFloat(l.peso)});});
+  const mn=Math.min(77,...pts.map(p=>p.peso))-1,mx=Math.max(96,...pts.map(p=>p.peso))+1;
+  const tx=(i)=>pd.l+(i/Math.max(pts.length-1,1))*(w-pd.l-pd.r);
+  const ty=(v)=>pd.t+(1-(v-mn)/(mx-mn))*(h-pd.t-pd.b);
+  ctx.strokeStyle='#252B40';ctx.lineWidth=.5;
+  for(let v=Math.ceil(mn);v<=mx;v+=2){const y=ty(v);ctx.beginPath();ctx.moveTo(pd.l,y);ctx.lineTo(w-pd.r,y);ctx.stroke();ctx.fillStyle='#4A5270';ctx.font='9px -apple-system,sans-serif';ctx.textAlign='right';ctx.fillText(v+'kg',pd.l-3,y+3);}
+  ctx.strokeStyle='rgba(0,229,160,.3)';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+  const ty78=ty(78);ctx.beginPath();ctx.moveTo(pd.l,ty78);ctx.lineTo(w-pd.r,ty78);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='rgba(0,229,160,.8)';ctx.font='bold 9px -apple-system,sans-serif';ctx.textAlign='left';ctx.fillText('META 78kg',pd.l+3,ty78-4);
+  if(pts.length>1){
+    const gr=ctx.createLinearGradient(0,pd.t,0,h-pd.b);gr.addColorStop(0,'rgba(77,158,255,.25)');gr.addColorStop(1,'rgba(77,158,255,0)');
+    ctx.beginPath();ctx.moveTo(tx(0),h-pd.b);pts.forEach((p,i)=>ctx.lineTo(tx(i),ty(p.peso)));ctx.lineTo(tx(pts.length-1),h-pd.b);ctx.closePath();ctx.fillStyle=gr;ctx.fill();
+    ctx.strokeStyle='#4D9EFF';ctx.lineWidth=2;ctx.lineJoin='round';ctx.beginPath();pts.forEach((p,i)=>i===0?ctx.moveTo(tx(i),ty(p.peso)):ctx.lineTo(tx(i),ty(p.peso)));ctx.stroke();
+    pts.forEach((p,i)=>{ctx.beginPath();ctx.arc(tx(i),ty(p.peso),3,0,Math.PI*2);ctx.fillStyle='#4D9EFF';ctx.fill();});
+  } else {ctx.fillStyle='rgba(77,158,255,.5)';ctx.font='11px -apple-system,sans-serif';ctx.textAlign='center';ctx.fillText('Registra tu peso para ver la gráfica',w/2,h/2);}
+}
+
+function renderHeatmap(done){
+  const c=document.getElementById('hm-cont'),td=new Date();
+  const start=new Date(td);start.setDate(start.getDate()-start.getDay()-7*7);
+  let h='<div class="hm">'+['D','L','M','X','J','V','S'].map(d=>'<div style="text-align:center;font-size:9px;color:var(--t3);font-weight:700;">'+d+'</div>').join('')+'</div>';
+  h+='<div style="font-size:10px;color:var(--t3);padding:2px 0 4px;font-weight:600;">Últimas 8 semanas</div><div class="hm">';
+  for(let i=0;i<56;i++){
+    const d=new Date(start);d.setDate(d.getDate()+i);
+    const k=d.toISOString().split('T')[0];
+    const isTd=k===td.toISOString().split('T')[0];
+    const isDone=done.includes(k),isFut=d>td,isRest=d.getDay()===0;
+    let cl='hd';if(isDone)cl+=' df';else if(isTd)cl+=' dt';else if(isRest||isFut)cl+=' dr';
+    h+='<div class="'+cl+'">'+d.getDate()+'</div>';
+  }
+  c.innerHTML=h+'</div>';
+}
+
+// ── LOG ──
+function saveLog(){
+  const date=document.getElementById('l-date').value;
+  if(!date){toast('⚠️ Selecciona la fecha');return;}
+  S.addLog({date,
+    peso:document.getElementById('l-peso').value,
+    cintura:document.getElementById('l-cin').value,
+    sueno:document.getElementById('l-sue').value,
+    energia:document.getElementById('l-en').value,
+    kcal:document.getElementById('l-kc').value,
+    fc_avg:document.getElementById('l-fc').value,
+    fc_max:document.getElementById('l-fm').value,
+    min_ej:document.getElementById('l-me').value,
+    z2:document.getElementById('l-z2').value,
+    z3:document.getElementById('l-z3').value,
+    z4:document.getElementById('l-z4').value,
+    vo2:document.getElementById('l-vo2').value,
+    notas:document.getElementById('l-no').value
+  });
+  toast('💾 Registro guardado');confetti();renderLogs();
+  ['l-peso','l-cin','l-sue','l-en','l-kc','l-fc','l-fm','l-me','l-z2','l-z3','l-z4','l-vo2','l-no'].forEach(id=>document.getElementById(id).value='');
+}
+function renderLogs(){
+  const logs=S.logs().slice(0,5),c=document.getElementById('rec-logs');
+  if(!logs.length){c.innerHTML='<div style="color:var(--t3);font-size:13px;padding:12px 0;text-align:center;">Sin registros aún</div>';return;}
+  c.innerHTML=logs.map(l=>'<div style="background:var(--bg2);border:.5px solid var(--bd);border-radius:10px;padding:11px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-weight:700;color:var(--t);">'+l.date+'</span>'+(l.peso?'<span style="font-size:15px;font-weight:800;color:var(--g);">'+l.peso+' kg</span>':'')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px;">'+(l.cintura?'<span style="font-size:11px;color:var(--t2);">📏'+l.cintura+'cm</span>':'')+(l.sueno?'<span style="font-size:11px;color:var(--t2);">😴'+l.sueno+'h</span>':'')+(l.energia?'<span style="font-size:11px;color:var(--t2);">⚡'+l.energia+'/10</span>':'')+'</div>'+((l.kcal||l.fc_avg||l.fc_max)?'<div style="display:flex;gap:8px;flex-wrap:wrap;background:rgba(0,229,160,.05);border-radius:7px;padding:6px 8px;"><span style="font-size:10px;font-weight:700;color:var(--g);">⌚ AW:</span>'+(l.kcal?'<span style="font-size:11px;color:var(--r);">🔥'+l.kcal+'kcal</span>':'')+(l.fc_avg?'<span style="font-size:11px;color:var(--t2);">❤️'+l.fc_avg+'lpm</span>':'')+(l.fc_max?'<span style="font-size:11px;color:var(--r);">❤️‍🔥'+l.fc_max+'max</span>':'')+(l.min_ej?'<span style="font-size:11px;color:var(--b);">⏱'+l.min_ej+'min</span>':'')+(l.z2?'<span style="font-size:11px;color:var(--g);">🟢Z2:'+l.z2+'m</span>':'')+(l.z3?'<span style="font-size:11px;color:var(--a);">🟡Z3:'+l.z3+'m</span>':'')+(l.z4?'<span style="font-size:11px;color:var(--r);">🔴Z4:'+l.z4+'m</span>':'')+(l.vo2?'<span style="font-size:11px;color:var(--p);">VO₂:'+l.vo2+'</span>':'')+'</div>':'')+(l.notas?'<div style="font-size:11px;color:var(--t3);margin-top:4px;">'+l.notas+'</div>':'')+'</div>').join('');
+}
+
+// ── EXPORT ──
+function exportHealth(){
+  const logs=S.logs(),done=S.completed(),awData=S.aw();
+  let csv='type,startDate,endDate,value,unit,sourceName\n';
+  logs.forEach(l=>{
+    if(l.peso) csv+='HKQuantityTypeIdentifierBodyMass,'+l.date+'T08:00:00,'+l.date+'T08:01:00,'+l.peso+',kg,LeoFit\n';
+    if(l.kcal) csv+='HKQuantityTypeIdentifierActiveEnergyBurned,'+l.date+'T07:00:00,'+l.date+'T11:30:00,'+l.kcal+',kcal,LeoFit\n';
+    if(l.fc_avg) csv+='HKQuantityTypeIdentifierHeartRate,'+l.date+'T09:00:00,'+l.date+'T09:01:00,'+l.fc_avg+',count/min,LeoFit\n';
+    if(l.vo2) csv+='HKQuantityTypeIdentifierVO2Max,'+l.date+'T09:00:00,'+l.date+'T09:01:00,'+l.vo2+',mL/kg·min,LeoFit\n';
+  });
+  Object.keys(awData).forEach(k=>{
+    const parts=k.split('__');if(parts.length<2)return;
+    const date=parts[0],saved=awData[k];
+    if(saved.kcal) csv+='HKQuantityTypeIdentifierActiveEnergyBurned,'+date+'T21:30:00,'+date+'T23:00:00,'+saved.kcal+',kcal,LeoFit\n';
+  });
+  const b=new Blob([csv],{type:'text/csv'});
+  const u=URL.createObjectURL(b);
+  const a=document.createElement('a');a.href=u;a.download='leofit_health.csv';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
+  toast('📥 CSV descargado · Importa en Apple Health');
+}
+
+// ── INIT ──
+document.getElementById('l-date').value=NOW.toISOString().split('T')[0];
+updateTop(DOW);
+renderPills();
+renderWo(DOW);
+</script>
+</body>
+</html>
